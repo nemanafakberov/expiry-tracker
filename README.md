@@ -11,7 +11,7 @@ An iOS app that keeps track of when your food expires. Add a product by name or 
 - Optional 4-digit PIN, stored in Keychain
 - English, Russian and Azerbaijani
 
-## Under the hood
+## Stack
 
 - UIKit, all layout in code with Auto Layout and SnapKit
 - MVVM, view models publish state with Combine
