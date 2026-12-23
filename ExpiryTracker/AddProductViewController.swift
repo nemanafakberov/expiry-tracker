@@ -13,6 +13,9 @@ final class AddProductViewController: UIViewController {
     var onSave: ((Product) -> Void)?
 
     private let viewModel: AddProductViewModel
+    private let barcodeField = UITextField()
+    private let searchButton = UIButton(configuration: .tinted())
+    private let errorLabel = UILabel()
     private let nameField = UITextField()
     private let datePicker = UIDatePicker()
     private let stack = UIStackView()
@@ -58,8 +61,26 @@ final class AddProductViewController: UIViewController {
         datePicker.preferredDatePickerStyle = .wheels
         datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
 
+        barcodeField.placeholder = "Штрихкод"
+        barcodeField.borderStyle = .roundedRect
+        barcodeField.keyboardType = .numberPad
+
+        searchButton.setTitle("Найти", for: .normal)
+        searchButton.addTarget(self, action: #selector(searchTapped), for: .touchUpInside)
+        searchButton.setContentHuggingPriority(.required, for: .horizontal)
+        searchButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        errorLabel.textColor = .systemRed
+        errorLabel.font = .preferredFont(forTextStyle: .footnote)
+        errorLabel.numberOfLines = 0
+
+        let barcodeRow = UIStackView(arrangedSubviews: [barcodeField, searchButton])
+        barcodeRow.spacing = 8
+
         stack.axis = .vertical
         stack.spacing = 16
+        stack.addArrangedSubview(barcodeRow)
+        stack.addArrangedSubview(errorLabel)
         stack.addArrangedSubview(nameField)
         stack.addArrangedSubview(datePicker)
         view.addSubview(stack)
@@ -75,6 +96,32 @@ final class AddProductViewController: UIViewController {
                 self?.navigationItem.rightBarButtonItem?.isEnabled = canSave
             }
             .store(in: &cancellables)
+
+        viewModel.$name
+            .sink { [weak self] name in
+                guard self?.nameField.text != name else { return }
+                self?.nameField.text = name
+            }
+            .store(in: &cancellables)
+
+        viewModel.$isSearching
+            .sink { [weak self] isSearching in
+                self?.searchButton.isEnabled = !isSearching
+                self?.searchButton.configuration?.showsActivityIndicator = isSearching
+            }
+            .store(in: &cancellables)
+
+        viewModel.$errorMessage
+            .sink { [weak self] message in
+                self?.errorLabel.text = message
+                self?.errorLabel.isHidden = message == nil
+            }
+            .store(in: &cancellables)
+    }
+
+    @objc private func searchTapped() {
+        view.endEditing(true)
+        viewModel.search(barcode: barcodeField.text ?? "")
     }
 
     @objc private func nameChanged() {

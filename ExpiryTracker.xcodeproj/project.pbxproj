@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2CB41F0A30A9C11200D4E7A1 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2CB41F0C30A9C11200D4E7A1 /* SnapKit */; };
+		2CD7835E30A9C2F600D4E7A1 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CD7836030A9C2F600D4E7A1 /* Alamofire */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +41,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				2CB41F0A30A9C11200D4E7A1 /* SnapKit in Frameworks */,
+				2CD7835E30A9C2F600D4E7A1 /* Alamofire in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -80,6 +82,7 @@
 			name = ExpiryTracker;
 			packageProductDependencies = (
 				2CB41F0C30A9C11200D4E7A1 /* SnapKit */,
+				2CD7836030A9C2F600D4E7A1 /* Alamofire */,
 			);
 			productName = ExpiryTracker;
 			productReference = 2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */;
@@ -111,6 +114,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2CB41F0B30A9C11200D4E7A1 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				2CD7835F30A9C2F600D4E7A1 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2C9A8487307A7D1E006B2F21 /* Products */;
@@ -335,6 +339,14 @@
 				minimumVersion = 5.7.0;
 			};
 		};
+		2CD7835F30A9C2F600D4E7A1 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.9.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -342,6 +354,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2CB41F0B30A9C11200D4E7A1 /* XCRemoteSwiftPackageReference "SnapKit" */;
 			productName = SnapKit;
+		};
+		2CD7836030A9C2F600D4E7A1 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2CD7835F30A9C2F600D4E7A1 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 

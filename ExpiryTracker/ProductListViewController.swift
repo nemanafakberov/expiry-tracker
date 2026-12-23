@@ -76,7 +76,7 @@ final class ProductListViewController: UIViewController {
     }
 
     @objc private func addTapped() {
-        let addVC = AddProductViewController(viewModel: AddProductViewModel())
+        let addVC = AddProductViewController(viewModel: AddProductViewModel(lookup: ProductLookupService()))
         addVC.onSave = { [weak self] product in
             self?.viewModel.add(product)
         }

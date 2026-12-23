@@ -8,7 +8,36 @@ import Foundation
 
 final class AddProductViewModel {
     @Published var name = ""
+    @Published private(set) var isSearching = false
+    @Published private(set) var errorMessage: String?
     var expiryDate = Date()
+    private let lookup: ProductLookingUp
+
+    init(lookup: ProductLookingUp) {
+        self.lookup = lookup
+    }
+
+    func search(barcode: String) {
+        let code = barcode.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !code.isEmpty, code.allSatisfy({ $0.isASCII && $0.isNumber }), !isSearching else {
+            if !isSearching { errorMessage = "Штрихкод должен состоять из цифр" }
+            return
+        }
+        isSearching = true
+        errorMessage = nil
+        lookup.findName(barcode: code) { [weak self] result in
+            guard let self else { return }
+            isSearching = false
+            switch result {
+            case .success(let found):
+                name = found
+            case .failure(.notFound):
+                errorMessage = "Продукт не найден"
+            case .failure(.network):
+                errorMessage = "Нет связи с сервером"
+            }
+        }
+    }
 
     var canSave: AnyPublisher<Bool, Never> {
         $name
