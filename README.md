@@ -2,6 +2,8 @@
 
 An iOS app that keeps track of when your food expires. Add a product by name or barcode, and the list shows what expires first. Expired dates are red.
 
+<img src="docs/list.png" alt="Product list: an expired date is shown in red" width="300">
+
 ## Features
 
 - Product list sorted by expiry date, with swipe to delete
