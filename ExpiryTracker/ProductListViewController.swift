@@ -9,12 +9,14 @@ import UIKit
 
 final class ProductListViewController: UIViewController {
     private let viewModel: ProductListViewModel
+    private let pinStore: PINStoring
     private let tableView = UITableView()
     private lazy var dataSource = makeDataSource()
     private var cancellables = Set<AnyCancellable>()
 
-    init(viewModel: ProductListViewModel) {
+    init(viewModel: ProductListViewModel, pinStore: PINStoring) {
         self.viewModel = viewModel
+        self.pinStore = pinStore
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -24,13 +26,14 @@ final class ProductListViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Продукты"
+        title = String(localized: "list.title")
         view.backgroundColor = .systemBackground
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .add,
             target: self,
             action: #selector(addTapped)
         )
+        updateLockButton()
 
         view.addSubview(tableView)
         tableView.snp.makeConstraints { make in
@@ -73,6 +76,45 @@ final class ProductListViewController: UIViewController {
             self?.viewModel.delete(product)
         }
         return dataSource
+    }
+
+    private func updateLockButton() {
+        let isLocked = pinStore.readPIN() != nil
+        let button = UIBarButtonItem(
+            image: UIImage(systemName: isLocked ? "lock.fill" : "lock.open"),
+            style: .plain,
+            target: self,
+            action: #selector(lockTapped)
+        )
+        button.accessibilityLabel = String(localized: isLocked ? "pin.turnOff" : "pin.turnOn")
+        navigationItem.leftBarButtonItem = button
+    }
+
+    @objc private func lockTapped() {
+        if pinStore.readPIN() == nil {
+            createPIN()
+        } else {
+            confirmTurningOffPIN()
+        }
+    }
+
+    private func createPIN() {
+        let pinVC = PINViewController(mode: .create, store: pinStore)
+        pinVC.onSuccess = { [weak self] in
+            self?.updateLockButton()
+            self?.dismiss(animated: true)
+        }
+        present(UINavigationController(rootViewController: pinVC), animated: true)
+    }
+
+    private func confirmTurningOffPIN() {
+        let alert = UIAlertController(title: String(localized: "pin.turnOff"), message: nil, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localized: "common.cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "pin.turnOff"), style: .destructive) { [weak self] _ in
+            self?.pinStore.deletePIN()
+            self?.updateLockButton()
+        })
+        present(alert, animated: true)
     }
 
     @objc private func addTapped() {

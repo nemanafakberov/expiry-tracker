@@ -33,7 +33,7 @@ final class AddProductViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        title = "Новый продукт"
+        title = String(localized: "add.title")
         setupNavigation()
         setupLayout()
         bind()
@@ -53,7 +53,7 @@ final class AddProductViewController: UIViewController {
     }
 
     private func setupLayout() {
-        nameField.placeholder = "Название продукта"
+        nameField.placeholder = String(localized: "add.name")
         nameField.borderStyle = .roundedRect
         nameField.addTarget(self, action: #selector(nameChanged), for: .editingChanged)
 
@@ -61,11 +61,11 @@ final class AddProductViewController: UIViewController {
         datePicker.preferredDatePickerStyle = .wheels
         datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
 
-        barcodeField.placeholder = "Штрихкод"
+        barcodeField.placeholder = String(localized: "add.barcode")
         barcodeField.borderStyle = .roundedRect
         barcodeField.keyboardType = .numberPad
 
-        searchButton.setTitle("Найти", for: .normal)
+        searchButton.setTitle(String(localized: "add.find"), for: .normal)
         searchButton.addTarget(self, action: #selector(searchTapped), for: .touchUpInside)
         searchButton.setContentHuggingPriority(.required, for: .horizontal)
         searchButton.setContentCompressionResistancePriority(.required, for: .horizontal)

@@ -20,7 +20,7 @@ final class AddProductViewModel {
     func search(barcode: String) {
         let code = barcode.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !code.isEmpty, code.allSatisfy({ $0.isASCII && $0.isNumber }), !isSearching else {
-            if !isSearching { errorMessage = "Штрихкод должен состоять из цифр" }
+            if !isSearching { errorMessage = String(localized: "error.digits") }
             return
         }
         isSearching = true
@@ -32,9 +32,9 @@ final class AddProductViewModel {
             case .success(let found):
                 name = found
             case .failure(.notFound):
-                errorMessage = "Продукт не найден"
+                errorMessage = String(localized: "error.notFound")
             case .failure(.network):
-                errorMessage = "Нет связи с сервером"
+                errorMessage = String(localized: "error.network")
             }
         }
     }
