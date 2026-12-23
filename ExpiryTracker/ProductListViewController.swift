@@ -11,6 +11,7 @@ final class ProductListViewController: UIViewController {
     private let viewModel: ProductListViewModel
     private let pinStore: PINStoring
     private let tableView = UITableView()
+    private let emptyLabel = UILabel()
     private lazy var dataSource = makeDataSource()
     private var cancellables = Set<AnyCancellable>()
 
@@ -42,6 +43,16 @@ final class ProductListViewController: UIViewController {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.dataSource = dataSource
 
+        emptyLabel.text = String(localized: "list.empty")
+        emptyLabel.textColor = .secondaryLabel
+        emptyLabel.textAlignment = .center
+        emptyLabel.numberOfLines = 0
+        view.addSubview(emptyLabel)
+        emptyLabel.snp.makeConstraints { make in
+            make.centerY.equalToSuperview()
+            make.leading.trailing.equalToSuperview().inset(32)
+        }
+
         bind()
     }
 
@@ -54,6 +65,7 @@ final class ProductListViewController: UIViewController {
     }
 
     private func show(_ products: [Product]) {
+        emptyLabel.isHidden = !products.isEmpty
         var snapshot = NSDiffableDataSourceSnapshot<Int, Product>()
         snapshot.appendSections([0])
         snapshot.appendItems(products)
