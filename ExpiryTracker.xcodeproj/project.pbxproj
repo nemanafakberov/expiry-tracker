@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2CB41F0A30A9C11200D4E7A1 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2CB41F0C30A9C11200D4E7A1 /* SnapKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpiryTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -35,6 +39,7 @@
 		2C9A8483307A7D1E006B2F21 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				2CB41F0A30A9C11200D4E7A1 /* SnapKit in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -73,6 +78,9 @@
 				2C9A8488307A7D1E006B2F21 /* ExpiryTracker */,
 			);
 			name = ExpiryTracker;
+			packageProductDependencies = (
+				2CB41F0C30A9C11200D4E7A1 /* SnapKit */,
+			);
 			productName = ExpiryTracker;
 			productReference = 2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */;
 			productType = "com.apple.product-type.application";
@@ -101,6 +109,9 @@
 			);
 			mainGroup = 2C9A847D307A7D1E006B2F21;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2CB41F0B30A9C11200D4E7A1 /* XCRemoteSwiftPackageReference "SnapKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2C9A8487307A7D1E006B2F21 /* Products */;
 			projectDirPath = "";
@@ -140,7 +151,6 @@
 				INFOPLIST_FILE = ExpiryTracker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -172,7 +182,6 @@
 				INFOPLIST_FILE = ExpiryTracker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -316,6 +325,25 @@
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2CB41F0B30A9C11200D4E7A1 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2CB41F0C30A9C11200D4E7A1 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2CB41F0B30A9C11200D4E7A1 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCConfigurationList section */
 		2C9A8481307A7D1E006B2F21 /* Build configuration list for PBXProject "ExpiryTracker" */ = {

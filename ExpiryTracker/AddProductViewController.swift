@@ -5,19 +5,38 @@
 //  Created by Manaf Akberov on 21.10.26.
 //
 
+import Combine
+import SnapKit
 import UIKit
 
-class AddProductViewController: UIViewController {
+final class AddProductViewController: UIViewController {
+    var onSave: ((Product) -> Void)?
+
+    private let viewModel: AddProductViewModel
     private let nameField = UITextField()
     private let datePicker = UIDatePicker()
+    private let stack = UIStackView()
+    private var cancellables = Set<AnyCancellable>()
 
-    var onSave: ((Product) -> Void)?
+    init(viewModel: AddProductViewModel) {
+        self.viewModel = viewModel
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not supported")
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         title = "Новый продукт"
-        
+        setupNavigation()
+        setupLayout()
+        bind()
+    }
+
+    private func setupNavigation() {
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .cancel,
             target: self,
@@ -28,36 +47,51 @@ class AddProductViewController: UIViewController {
             target: self,
             action: #selector(saveTapped)
         )
-        
+    }
+
+    private func setupLayout() {
         nameField.placeholder = "Название продукта"
         nameField.borderStyle = .roundedRect
-        
+        nameField.addTarget(self, action: #selector(nameChanged), for: .editingChanged)
+
         datePicker.datePickerMode = .date
         datePicker.preferredDatePickerStyle = .wheels
-        
-        let stack = UIStackView(arrangedSubviews: [nameField, datePicker])
+        datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
+
         stack.axis = .vertical
         stack.spacing = 16
-        stack.translatesAutoresizingMaskIntoConstraints = false
+        stack.addArrangedSubview(nameField)
+        stack.addArrangedSubview(datePicker)
         view.addSubview(stack)
-        
-        NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
-            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
-        ])
-
+        stack.snp.makeConstraints { make in
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(16)
+            make.leading.trailing.equalToSuperview().inset(16)
+        }
     }
-    
+
+    private func bind() {
+        viewModel.canSave
+            .sink { [weak self] canSave in
+                self?.navigationItem.rightBarButtonItem?.isEnabled = canSave
+            }
+            .store(in: &cancellables)
+    }
+
+    @objc private func nameChanged() {
+        viewModel.name = nameField.text ?? ""
+    }
+
+    @objc private func dateChanged() {
+        viewModel.expiryDate = datePicker.date
+    }
+
     @objc private func cancelTapped() {
         dismiss(animated: true)
     }
-    
+
     @objc private func saveTapped() {
-        let name = (nameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        onSave?(Product(name: name, expiryDate: datePicker.date))
+        guard let product = viewModel.makeProduct() else { return }
+        onSave?(product)
         dismiss(animated: true)
     }
-    
 }

@@ -7,7 +7,8 @@
 
 import Foundation
 
-struct Product: Codable {
+nonisolated struct Product: Codable, Hashable {
+    var id = UUID()
     var name: String
     var expiryDate: Date
 }

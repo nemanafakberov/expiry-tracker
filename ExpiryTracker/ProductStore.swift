@@ -7,22 +7,30 @@
 
 import Foundation
 
-class ProductStore {
+protocol ProductStoring {
+    func load() -> [Product]
+    func save(_ products: [Product])
+}
+
+final class ProductStore: ProductStoring {
     private let fileURL: URL
-    
+
     init() {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         fileURL = documents.appendingPathComponent("products.json")
     }
-    
+
     func load() -> [Product] {
-        guard let data = try? Data(contentsOf: fileURL) else  { return [] }
+        guard let data = try? Data(contentsOf: fileURL) else { return [] }
         return (try? JSONDecoder().decode([Product].self, from: data)) ?? []
     }
-    
-    func save (_ products: [Product]) {
-        guard let data = try? JSONEncoder().encode(products) else { return }
-        try? data.write(to: fileURL)
+
+    func save(_ products: [Product]) {
+        do {
+            let data = try JSONEncoder().encode(products)
+            try data.write(to: fileURL, options: .atomic)
+        } catch {
+            print("Failed to save products: \(error)")
+        }
     }
-    
 }
