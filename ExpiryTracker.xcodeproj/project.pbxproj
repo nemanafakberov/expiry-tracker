@@ -11,8 +11,19 @@
 		2CD7835E30A9C2F600D4E7A1 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CD7836030A9C2F600D4E7A1 /* Alamofire */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		2CE1A00830AB1F0000D4E7A1 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2C9A847E307A7D1E006B2F21;
+			proxyType = 1;
+			remoteGlobalIDString = 2C9A8485307A7D1E006B2F21;
+			remoteInfo = ExpiryTracker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExpiryTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CE1A00130AB1F0000D4E7A1 /* ExpiryTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExpiryTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -34,6 +45,11 @@
 			path = ExpiryTracker;
 			sourceTree = "<group>";
 		};
+		2CE1A00230AB1F0000D4E7A1 /* ExpiryTrackerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ExpiryTrackerTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,6 +60,11 @@
 				2CD7835E30A9C2F600D4E7A1 /* Alamofire in Frameworks */,
 			);
 		};
+		2CE1A00530AB1F0000D4E7A1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -51,6 +72,7 @@
 			isa = PBXGroup;
 			children = (
 				2C9A8488307A7D1E006B2F21 /* ExpiryTracker */,
+				2CE1A00230AB1F0000D4E7A1 /* ExpiryTrackerTests */,
 				2C9A8487307A7D1E006B2F21 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */,
+				2CE1A00130AB1F0000D4E7A1 /* ExpiryTrackerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -88,6 +111,27 @@
 			productReference = 2C9A8486307A7D1E006B2F21 /* ExpiryTracker.app */;
 			productType = "com.apple.product-type.application";
 		};
+		2CE1A00330AB1F0000D4E7A1 /* ExpiryTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2CE1A00930AB1F0000D4E7A1;
+			buildPhases = (
+				2CE1A00430AB1F0000D4E7A1,
+				2CE1A00530AB1F0000D4E7A1,
+				2CE1A00630AB1F0000D4E7A1,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2CE1A00730AB1F0000D4E7A1,
+			);
+			fileSystemSynchronizedGroups = (
+				2CE1A00230AB1F0000D4E7A1 /* ExpiryTrackerTests */,
+			);
+			name = ExpiryTrackerTests;
+			productName = ExpiryTrackerTests;
+			productReference = 2CE1A00130AB1F0000D4E7A1;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -100,6 +144,10 @@
 				TargetAttributes = {
 					2C9A8485307A7D1E006B2F21 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					2CE1A00330AB1F0000D4E7A1 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 2C9A8485307A7D1E006B2F21;
 					};
 				};
 			};
@@ -124,12 +172,18 @@
 			projectRoot = "";
 			targets = (
 				2C9A8485307A7D1E006B2F21 /* ExpiryTracker */,
+				2CE1A00330AB1F0000D4E7A1 /* ExpiryTrackerTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		2C9A8484307A7D1E006B2F21 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		2CE1A00630AB1F0000D4E7A1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -142,7 +196,20 @@
 			files = (
 			);
 		};
+		2CE1A00430AB1F0000D4E7A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2CE1A00730AB1F0000D4E7A1 = {
+			isa = PBXTargetDependency;
+			target = 2C9A8485307A7D1E006B2F21;
+			targetProxy = 2CE1A00830AB1F0000D4E7A1;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2C9A849A307A7D1F006B2F21 /* Debug configuration for PBXNativeTarget "ExpiryTracker" */ = {
@@ -330,6 +397,36 @@
 			};
 			name = Release;
 		};
+		2CE1A01030AB1F0000D4E7A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HSTVB8274P;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = nemanaf.ExpiryTrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExpiryTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ExpiryTracker";
+			};
+			name = Debug;
+		};
+		2CE1A01130AB1F0000D4E7A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HSTVB8274P;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = nemanaf.ExpiryTrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExpiryTracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ExpiryTracker";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -378,6 +475,14 @@
 			buildConfigurations = (
 				2C9A849A307A7D1F006B2F21 /* Debug configuration for PBXNativeTarget "ExpiryTracker" */,
 				2C9A849B307A7D1F006B2F21 /* Release configuration for PBXNativeTarget "ExpiryTracker" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		2CE1A00930AB1F0000D4E7A1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2CE1A01030AB1F0000D4E7A1,
+				2CE1A01130AB1F0000D4E7A1,
 			);
 			defaultConfigurationName = Release;
 		};
