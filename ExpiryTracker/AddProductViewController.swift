@@ -46,7 +46,8 @@ final class AddProductViewController: UIViewController {
             action: #selector(cancelTapped)
         )
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .save,
+            title: String(localized: "common.save"),
+            style: .prominent,
             target: self,
             action: #selector(saveTapped)
         )
