@@ -11,6 +11,8 @@ class AddProductViewController: UIViewController {
     private let nameField = UITextField()
     private let datePicker = UIDatePicker()
 
+    var onSave: ((Product) -> Void)?
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
@@ -52,8 +54,9 @@ class AddProductViewController: UIViewController {
     }
     
     @objc private func saveTapped() {
-        let name = nameField.text ?? ""
-        print("Сохраняем:", name, datePicker.date)
+        let name = (nameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        onSave?(Product(name: name, expiryDate: datePicker.date))
         dismiss(animated: true)
     }
     

@@ -34,10 +34,19 @@ class ViewController: UIViewController, UITableViewDataSource {
     
     @objc private func addTapped() {
         let addVC = AddProductViewController()
+        addVC.onSave = { [weak self] product in
+            self?.add(product)
+        }
         let nav = UINavigationController(rootViewController: addVC)
         present(nav, animated: true)
     }
     
+    private func add(_ product: Product) {
+        products.append(product)
+        store.save(products)
+        tableView.reloadData()
+    }
+
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return products.count
     }
