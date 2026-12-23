@@ -33,7 +33,7 @@ final class AddProductViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        title = String(localized: "add.title")
+        title = String(localized: viewModel.isEditing ? "edit.title" : "add.title")
         setupNavigation()
         setupLayout()
         bind()
@@ -60,6 +60,7 @@ final class AddProductViewController: UIViewController {
 
         datePicker.datePickerMode = .date
         datePicker.preferredDatePickerStyle = .wheels
+        datePicker.date = viewModel.expiryDate
         datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
 
         barcodeField.placeholder = String(localized: "add.barcode")

@@ -11,10 +11,16 @@ final class AddProductViewModel {
     @Published private(set) var isSearching = false
     @Published private(set) var errorMessage: String?
     var expiryDate = Date()
+    let isEditing: Bool
+    private let productID: UUID
     private let lookup: ProductLookingUp
 
-    init(lookup: ProductLookingUp) {
+    init(lookup: ProductLookingUp, product: Product? = nil) {
         self.lookup = lookup
+        isEditing = product != nil
+        productID = product?.id ?? UUID()
+        name = product?.name ?? ""
+        expiryDate = product?.expiryDate ?? Date()
     }
 
     func search(barcode: String) {
@@ -49,6 +55,6 @@ final class AddProductViewModel {
     func makeProduct() -> Product? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        return Product(name: trimmed, expiryDate: expiryDate)
+        return Product(id: productID, name: trimmed, expiryDate: expiryDate)
     }
 }

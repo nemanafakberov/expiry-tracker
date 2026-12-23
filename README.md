@@ -7,6 +7,7 @@ An iOS app that keeps track of when your food expires. Add a product by name or 
 ## Features
 
 - Product list sorted by expiry date, with swipe to delete
+- Tap a product to edit it
 - Name lookup by barcode through [Open Food Facts](https://world.openfoodfacts.org)
 - Optional 4-digit PIN, stored in Keychain
 - English, Russian and Azerbaijani

@@ -42,6 +42,7 @@ final class ProductListViewController: UIViewController {
         }
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.dataSource = dataSource
+        tableView.delegate = self
 
         emptyLabel.text = String(localized: "list.empty")
         emptyLabel.textColor = .secondaryLabel
@@ -130,11 +131,26 @@ final class ProductListViewController: UIViewController {
     }
 
     @objc private func addTapped() {
-        let addVC = AddProductViewController(viewModel: AddProductViewModel(lookup: ProductLookupService()))
-        addVC.onSave = { [weak self] product in
+        showForm(for: nil) { [weak self] product in
             self?.viewModel.add(product)
         }
-        present(UINavigationController(rootViewController: addVC), animated: true)
+    }
+
+    private func showForm(for product: Product?, onSave: @escaping (Product) -> Void) {
+        let formViewModel = AddProductViewModel(lookup: ProductLookupService(), product: product)
+        let formVC = AddProductViewController(viewModel: formViewModel)
+        formVC.onSave = onSave
+        present(UINavigationController(rootViewController: formVC), animated: true)
+    }
+}
+
+extension ProductListViewController: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        guard let product = dataSource.itemIdentifier(for: indexPath) else { return }
+        showForm(for: product) { [weak self] updated in
+            self?.viewModel.update(updated)
+        }
     }
 }
 
